@@ -1,0 +1,58 @@
+﻿
+@{
+    ViewData["Title"] = "SessionMascotaCollectionGeneric";
+    List<Mascota> mascotas = ViewData["MASCOTAS"] as List<Mascota>;
+}
+
+<h1>Session Mascotas Collection GENERIC</h1>
+
+<p>
+    <a asp-controller="EjemploSession" asp-action="SessionMascotasCollectionGeneric" asp-route-accion="almacenar">Almacenar</a>
+</p>
+<p>
+    <a asp-controller="EjemploSession" asp-action="SessionMascotasCollectionGeneric" asp-route-accion="mostrar">Mostrar</a>
+</p>
+<h3>@ViewData["MENSAJE"]</h3>
+
+
+@if (mascotas != null)
+{
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    Nombre
+                </th>
+                <th>
+                    Raza
+                </th>
+                <th>
+                    Edad
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in mascotas)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nombre)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Raza)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Edad)
+                    </td>
+                    <td>
+                        @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+                        @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+                        @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

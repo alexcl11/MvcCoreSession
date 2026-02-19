@@ -1,0 +1,137 @@
+﻿@using MvcCoreSession.Helpers
+@model List<Mascota>
+@{
+    string data = Context.Session.GetString("MASCOTAGENERIC");
+    Mascota mascota = null;
+    if (data != null)
+    {
+        mascota = HelperJsonSession.DeserializeObject<Mascota>(data);
+    }
+}
+@{
+    string datos = Context.Session.GetString("MASCOTASCOLLECTIONGENERIC");
+    List<Mascota> mascotas = null;
+    if (datos != null)
+    {
+        mascotas = HelperJsonSession.DeserializeObject<List<Mascota>>(datos);
+    }
+}
+<h1>Ejemplos Session</h1>
+<h2>
+    Nombre session: @Context.Session.GetString("nombre");
+
+</h2>
+<h2>
+    Hora session: @Context.Session.GetString("hora");
+
+</h2>
+<ul>
+    <li>
+        <a asp-controller="EjemploSession" asp-action="SessionSimple">Session Simple</a>
+    </li>
+    <li>
+        <a asp-controller="EjemploSession" asp-action="SessionMascotaBytes">Session Mascota Bytes</a>
+    </li>
+    <li>
+        <a asp-controller="EjemploSession" asp-action="SessionMascotaCollectionBytes">Session Mascotas Collection Bytes</a>
+    </li>
+    <li>
+        <a asp-controller="EjemploSession" asp-action="SessionMascotaJson">Session Mascota JSON</a>
+    </li>
+    <li>
+        <a asp-controller="EjemploSession" asp-action="SessionMascotaGeneric">Session Mascota GENERIC</a>
+    </li>
+
+    <li>
+        <a asp-controller="EjemploSession" asp-action="SessionMascotasCollectionGeneric">Session Mascotas Collection GENERIC</a>
+    </li>
+</ul>
+@if(mascota != null)
+{
+    <h3>
+        Nombre: @mascota.Nombre, Raza: @mascota.Raza, Edad: @mascota.Edad 
+    </h3>
+}
+
+@if(mascotas != null)
+{
+    
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    Nombre
+                </th>
+                <th>
+                    Raza
+                </th>
+                <th>
+                    Edad
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+    @foreach (var item in mascotas) {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Nombre)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Raza)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Edad)
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+                    @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+                    @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+                </td>
+            </tr>
+    }
+        </tbody>
+    </table>
+}
+
+@if (Model != null)
+{
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    Nombre
+                </th>
+                <th>
+                    Raza
+                </th>
+                <th>
+                    Edad
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nombre)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Raza)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Edad)
+                    </td>
+                    <td>
+                        @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+                        @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+                        @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
